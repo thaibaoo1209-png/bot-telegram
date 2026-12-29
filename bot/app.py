@@ -13,6 +13,7 @@ from bot.handlers.general import (
     start_command,
     unknown_command,
 )
+from bot.handlers.games import chanle_command, taixiu_command
 from bot.handlers.middleware import command_guard_middleware
 from bot.handlers.notes import clear_notes_command, note_command, notes_command
 from bot.handlers.todos import (
@@ -60,7 +61,13 @@ def create_application(settings: Settings) -> Application:
     application.bot_data["rate_limiter"] = RateLimiter(
         max_calls=8,
         window_seconds=10.0,
-        command_cooldowns={"summary": 5.0},
+        command_cooldowns={
+            "summary": 5.0,
+            "taixiu": 2.5,
+            "tx": 2.5,
+            "chanle": 2.5,
+            "cl": 2.5,
+        },
         notify_cooldown=6.0,
     )
 
@@ -91,6 +98,10 @@ def create_application(settings: Settings) -> Application:
     application.add_handler(CommandHandler("summary", summary_command))
     application.add_handler(CommandHandler("convert", convert_command))
     application.add_handler(CommandHandler("quote", quote_command))
+
+    # Mini-game xúc xắc
+    application.add_handler(CommandHandler(["taixiu", "tx"], taixiu_command))
+    application.add_handler(CommandHandler(["chanle", "cl"], chanle_command))
 
     # Xử lý lệnh không tồn tại (phải đặt sau các CommandHandler hợp lệ)
     application.add_handler(MessageHandler(filters.COMMAND, unknown_command))

@@ -25,6 +25,10 @@ BOT_COMMANDS = [
     BotCommand("summary", "Tóm tắt nội dung trang web"),
     BotCommand("convert", "Chuyển đổi tiền tệ, độ dài, khối lượng"),
     BotCommand("quote", "Lấy một câu quote truyền cảm hứng"),
+    BotCommand("taixiu", "Mini-game Tài Xỉu 3 viên xúc xắc"),
+    BotCommand("tx", "Chơi nhanh Tài Xỉu (/tx [tài|xỉu])"),
+    BotCommand("chanle", "Mini-game Chẵn Lẻ 1 viên xúc xắc"),
+    BotCommand("cl", "Chơi nhanh Chẵn Lẻ (/cl [chẵn|lẻ])"),
 ]
 
 HELP_TEXT = (
@@ -46,6 +50,9 @@ HELP_TEXT = (
     "• <code>/convert &lt;số&gt; &lt;từ&gt; &lt;đến&gt;</code> — Đổi tiền tệ, độ dài, khối lượng\n"
     "• <code>/decide &lt;A&gt; | &lt;B&gt; | ...</code> — Chọn ngẫu nhiên giúp bạn\n"
     "• <code>/quote</code> — Nhận một câu quote truyền cảm hứng\n\n"
+    "<b>🎲 Mini-game xúc xắc</b>\n"
+    "• <code>/taixiu</code> hoặc <code>/tx [tài|xỉu]</code> — Đổ 3 viên (Tài 11–17, Xỉu 4–10)\n"
+    "• <code>/chanle</code> hoặc <code>/cl [chẵn|lẻ]</code> — Đổ 1 viên (Chẵn hoặc Lẻ)\n\n"
     "<b>💡 Hệ thống</b>\n"
     "• <code>/start</code> — Hiện lời chào &amp; hướng dẫn nhanh\n"
     "• <code>/help</code> — Hiện danh sách lệnh này\n\n"
@@ -75,6 +82,7 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         "• <code>/todo Học bài | 2026-12-30</code>\n"
         "• <code>/remind 15 Uống một cốc nước</code>\n"
         "• <code>/convert 100 usd vnd</code>\n"
+        "• <code>/tx tài</code> hoặc <code>/cl chẵn</code>\n"
         "• <code>/quote</code>\n\n"
         "Gõ /help để xem đầy đủ tất cả lệnh nha! ✨"
     )

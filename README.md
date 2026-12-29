@@ -33,6 +33,8 @@ Telegram bot cá nhân viết bằng Python (`python-telegram-bot[job-queue]` v2
 | `/summary <url>` | Tóm tắt nội dung chính của trang web (miễn phí, không cần API key) |
 | `/convert <số> <từ> <đến>` | Đổi tiền tệ phổ biến, độ dài, khối lượng |
 | `/quote` | Lấy một câu quote truyền cảm hứng ngẫu nhiên |
+| `/taixiu`, `/tx [tài\|xỉu]` | Mini-game Tài Xỉu 3 viên xúc xắc có hoạt ảnh lăn |
+| `/chanle`, `/cl [chẵn\|lẻ]` | Mini-game Chẵn Lẻ 1 viên xúc xắc có hoạt ảnh lăn |
 | `/decide <A> \| <B> \| ...` | Chọn ngẫu nhiên một lựa chọn |
 
 **Tính năng nền tảng:**
@@ -55,6 +57,7 @@ telegram-bot/
 │   ├── config.py           # Đọc & kiểm tra biến môi trường (.env / host)
 │   ├── converter.py        # Chuyển đổi độ dài, khối lượng, tiền tệ (cache + fallback)
 │   ├── database.py         # Lớp SQLite CRUD + migration tự động
+│   ├── games.py            # Logic Tài Xỉu & Chẵn Lẻ (xúc xắc, parse cược)
 │   ├── health.py           # HTTP health check server (/health, /healthz, /)
 │   ├── parsers.py          # Parse/validate deadline & thời gian nhắc nhở
 │   ├── quotes.py           # Danh sách 25 quote truyền cảm hứng
@@ -63,6 +66,7 @@ telegram-bot/
 │   ├── utils.py            # Tiện ích tách đối số & chia tin nhắn dài
 │   └── handlers/
 │       ├── __init__.py
+│       ├── games.py        # /taixiu (/tx), /chanle (/cl) + hoạt ảnh lăn xúc xắc
 │       ├── general.py      # /start, /help, lệnh lạ & error handler
 │       ├── middleware.py   # Log lệnh & chặn spam (group=-1)
 │       ├── todos.py        # /todo, /todos, /done, /clear_todos

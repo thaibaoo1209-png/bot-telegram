@@ -19,6 +19,17 @@ from bot.converter import (
     parse_convert_input,
 )
 from bot.database import Database
+from bot.games import (
+    DICE_FACES,
+    build_rolling_frame,
+    evaluate_chanle,
+    evaluate_taixiu,
+    format_dice_faces,
+    is_triple,
+    parse_chanle_bet,
+    parse_taixiu_bet,
+    roll_dice,
+)
 from bot.health import start_health_server, stop_health_server
 from bot.parsers import (
     format_minutes,
@@ -363,6 +374,59 @@ class HealthServerTests(unittest.TestCase):
             ctx.exception.close()
         finally:
             stop_health_server(server)
+
+
+class GameTests(unittest.TestCase):
+    """Kiểm thử logic Tài Xỉu, Chẵn Lẻ và parse cược."""
+
+    def test_roll_dice_range_and_count(self) -> None:
+        dice = roll_dice(3)
+        self.assertEqual(len(dice), 3)
+        self.assertTrue(all(1 <= d <= 6 for d in dice))
+
+        with self.assertRaises(ValueError):
+            roll_dice(0)
+
+    def test_evaluate_taixiu(self) -> None:
+        self.assertEqual(evaluate_taixiu([4, 5, 6]), (15, "Tài"))
+        self.assertEqual(evaluate_taixiu([1, 2, 3]), (6, "Xỉu"))
+        self.assertEqual(evaluate_taixiu([2, 3, 5]), (10, "Xỉu"))
+        self.assertEqual(evaluate_taixiu([2, 3, 6]), (11, "Tài"))
+        self.assertEqual(evaluate_taixiu([1, 1, 1]), (3, "Bão"))
+        self.assertEqual(evaluate_taixiu([6, 6, 6]), (18, "Bão"))
+        self.assertTrue(is_triple([4, 4, 4]))
+        self.assertFalse(is_triple([4, 4, 5]))
+
+    def test_evaluate_chanle(self) -> None:
+        for even in (2, 4, 6):
+            self.assertEqual(evaluate_chanle(even), "Chẵn")
+        for odd in (1, 3, 5):
+            self.assertEqual(evaluate_chanle(odd), "Lẻ")
+        with self.assertRaises(ValueError):
+            evaluate_chanle(7)
+
+    def test_parse_bets(self) -> None:
+        self.assertIsNone(parse_taixiu_bet(""))
+        self.assertEqual(parse_taixiu_bet("tài"), "Tài")
+        self.assertEqual(parse_taixiu_bet("TAI"), "Tài")
+        self.assertEqual(parse_taixiu_bet("xỉu"), "Xỉu")
+        self.assertEqual(parse_taixiu_bet("xiu"), "Xỉu")
+        with self.assertRaises(ValueError):
+            parse_taixiu_bet("abc")
+
+        self.assertIsNone(parse_chanle_bet(""))
+        self.assertEqual(parse_chanle_bet("chẵn"), "Chẵn")
+        self.assertEqual(parse_chanle_bet("chan"), "Chẵn")
+        self.assertEqual(parse_chanle_bet("lẻ"), "Lẻ")
+        self.assertEqual(parse_chanle_bet("le"), "Lẻ")
+        with self.assertRaises(ValueError):
+            parse_chanle_bet("sai")
+
+    def test_dice_faces_and_rolling_frame(self) -> None:
+        self.assertEqual(format_dice_faces([4, 5, 6]), f"{DICE_FACES[4]}  {DICE_FACES[5]}  {DICE_FACES[6]}")
+        frame_1 = build_rolling_frame(3)
+        frame_2 = build_rolling_frame(3, previous=frame_1)
+        self.assertNotEqual(frame_1, frame_2)
 
 
 if __name__ == "__main__":
